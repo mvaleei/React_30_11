@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+
+    <script>
+        /*
+        if (1 == 1) {
+
+        }
+        */
+
+        persone = [
+            {
+                nome: "Carlo",
+                anni: 15,
+                citta: "Caserta"
+            },
+            {
+                nome: "Maria",
+                anni: 29,
+                citta: "Pescara"
+            },
+            {
+                nome: "Elena",
+                anni: 34,
+                citta: "Como"
+            },
+        ]
+
+
+        //filter
+        /*
+        var filtrato = persone.filter(
+            //(personaletta) => personaletta.anni > 30
+            (personaletta) => {
+                //
+                //
+                //
+                return personaletta.anni < 30
+
+            }
+        )
+
+        console.log(filtrato)
+        */
+
+        //map
+        var mappato = persone.map(
+            (personaletta) => {
+                return {
+                    nominativo: personaletta.nome,
+                    tipologia: personaletta.anni > 17 ? "Maggiorenne" : "Minorenne"
+                }
+            }
+        )
+        console.log(mappato);
+
+
+    </script>
+
+
+
+</body>
+
+</html>

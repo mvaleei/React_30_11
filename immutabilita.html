@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+
+    <script>
+
+        var carlo = {
+            nome: "Carlo",
+            anni: 15,
+            citta: "Caserta"
+        }
+
+        //var giorgio = carlo
+
+        //giorgio.anni = 102
+
+        //console.log(carlo)
+        //console.log(giorgio)
+
+        function immuta(personaOriginale, nuoviAnni) {
+            return Object.assign(
+                {},
+                personaOriginale,
+                {
+                    anni: nuoviAnni
+                }
+            )
+        }
+
+        giorgioNuovo = immuta(carlo, 102)
+
+        console.log(carlo)
+        console.log(giorgioNuovo)
+
+
+        //immutabilità degli array 
+        anni = [20, 30, 60, 19, 56]
+
+        anniNuovi = 33
+
+        var nuoviAnni = [...anni, anniNuovi]
+
+        console.log(anni)
+        console.log(nuoviAnni)
+
+
+
+
+
+    </script>
+
+
+
+</body>
+
+</html>
