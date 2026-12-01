@@ -19,7 +19,7 @@ export const Padre = () => {
     const [visualizza, setVisualizza] = useState<boolean>(false)  //gestisco lo stato della variabile di tipo boolean
 
 
-    var Peoples: Array<IPersona> = [
+    var Peoples: Array<IPersona> = [   //property
         {
             id: 1,
             nominativo: "Mario Rossi",
@@ -39,6 +39,9 @@ export const Padre = () => {
             interno: true
         }
     ]
+
+    const [ufficio, setUfficio] = useState<Array<IPersona>>(Peoples)
+
 
     const [nome, setNome] = useState<string>("")
     const [city, setCity] = useState<string>("")
@@ -122,11 +125,14 @@ export const Padre = () => {
 
                                     console.log(newPeople);
 
-                                    Peoples.push(newPeople);
+                                    //Peoples.push(newPeople);
 
                                     console.log(Peoples.length);
                                     console.log(Peoples);
 
+                                    setUfficio([...ufficio, newPeople]);
+
+                                    console.log(ufficio);
                                 }
                             }
                         >Registra nuova persona</button>
@@ -134,13 +140,13 @@ export const Padre = () => {
                 </tr>
             </table>
 
-            <h3>Numero di persone presenti nell'anagrafica: {Peoples.length}</h3>
+            <h3>Numero di persone presenti nell'anagrafica: {ufficio.length}</h3>
 
 
 
             <ul>
                 {
-                    Peoples.map(
+                    ufficio.map(
                         (dati: IPersona) => {
                             return (
                                 <Dettaglio people={dati}></Dettaglio>
