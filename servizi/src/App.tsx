@@ -13,7 +13,7 @@ function App() {
 
 
   function loadCarico() {
-    alert("Chiamerò un servizio");
+    //alert("Chiamerò un servizio");
     axios.get<Array<IUtente>>(
       "https://jsonplaceholder.typicode.com/users"
     )
@@ -23,7 +23,6 @@ function App() {
           setListautenti(risposta.data);
         }
       )
-
   }
 
   return (
@@ -55,6 +54,29 @@ function App() {
           )
         }
       </table>
+      <button
+        onClick={
+          () => {
+            let newUtente: IUtente = {
+              id: 999,
+              name: "Pippo",
+              username: "Minni",
+              email: "walt@walt.it"
+            }
+
+            axios.post<IUtente>(
+              "https://jsonplaceholder.typicode.com/users", newUtente
+            )
+              .then(
+                (ricezione: any) => {
+                  console.log(ricezione.data)
+                }
+              )
+
+          }
+        }
+
+      >Effettua chiamata al servizio in modalità POST</button>
     </>
   )
 }

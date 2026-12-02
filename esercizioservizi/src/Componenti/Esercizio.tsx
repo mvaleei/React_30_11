@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { use, useEffect, useState } from "react";
 
 import type { IUtente } from "../Interfacce/IUtente";
 import type { IPost } from "../Interfacce/IPost";
@@ -7,21 +7,49 @@ import axios from 'axios'
 
 export const Esercizio = () => {
 
-    const [idUser, seiIdUser] = useState<number>(0);
-
-
-    axios.get<Array<IUtente>>(
-        "https://jsonplaceholder.typicode.com/users"
-    )
-        .then(
-            (risposta) => {
-                setUser(risposta.data)
-            }
-        )
-
     const [users, setUser] = useState<Array<IUtente>>([])
 
     const [posts, setpost] = useState<Array<IPost>>([])
+
+
+
+    /*
+    useEffect(
+        Callback, //codice da eseguire
+        array degli stati da controllare
+    )
+        */
+
+
+    useEffect(
+        () => {
+            if (users.length == 0) {
+                axios.get<Array<IUtente>>(
+                    "https://jsonplaceholder.typicode.com/users"
+                )
+                    .then(
+                        (risposta) => {
+                            setUser(risposta.data)
+                            //console.log(risposta.data)
+                        }
+                    )
+            }
+        },
+        [users]
+    )
+
+
+    useEffect(
+        () => {
+            console.log("Post modificati")
+        }
+        , [posts]
+    )
+
+
+
+
+
 
     return (
         <div>
@@ -53,7 +81,7 @@ export const Esercizio = () => {
                 {
                     users.map(
                         (u: IUtente) => {
-                            return <option value={u.id}>{u.name} - {u.email} - {u.username}</option>
+                            return <option key={u.id} value={u.id}>{u.name} - {u.email} - {u.username}</option>
                         }
                     )
                 }
