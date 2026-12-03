@@ -32,14 +32,14 @@ export const Master = () => {
             <BrowserRouter>
 
                 <nav>
-                    <Link to='/clienti'>Pagina dei clienti</Link>  <br />
-                    <Link to='/magazzino'>Pagina del magazzino</Link>  <br />
+                    <Link to='/clienti/Clarabella spa/125000'>Pagina dei clienti</Link>  <br />
+                    <Link to='/magazzino?citta=Parma&metriquadrati=5500'>Pagina del magazzino</Link>  <br />
                     <Link to='/fatture'>Pagina delle fatture</Link>  <br />
                 </nav>
 
                 <h2>Dopo questo tag, verranno innestati i componenti richiesti</h2>
                 <Routes>
-                    <Route path="clienti" element={<Clienti></Clienti>}></Route>
+                    <Route path="clienti/:nomeCliente/:fatturato" element={<Clienti></Clienti>}></Route>
                     <Route path="magazzino" element={<Magazzino></Magazzino>}></Route>
                     <Route path="fatture" element={<Fatture></Fatture>}>
                         <Route path="listato" element={<ListaFatture></ListaFatture>}></Route>
