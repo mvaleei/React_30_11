@@ -12,13 +12,18 @@ export default function saldoReducer(
 
             break;
         case "VERSA":
-            //---
-            //---
-            break;
+            let newSaldo: number = saldo + azione.importDaVersare
+            return newSaldo
+        //---
+        //---
+        //break;
         case "AZZERA":
             //---
             //---
             break;
+        case "NUOVO":
+            return azione.nuovoSaldo
+
         default:
             return saldo
     }
